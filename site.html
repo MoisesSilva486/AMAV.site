@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <link rel="stylesheet" href="style.css">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMAV Odontologia Especializada</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f4f9fb;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #00a8cc, #007ea7);
+      color: white;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 28px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      opacity: 0.8;
+    }
+
+    .hero {
+      height: 90vh;
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+      url("Imagens/Fachada.jpeg") center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #00b4d8, #0077b6);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255,255,255,0.2);
+      transition: 0.4s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.2);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    section {
+      padding: 80px 10%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      color: #007ea7;
+      margin-bottom: 10px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .service-card h3 {
+      color: #007ea7;
+      margin-bottom: 15px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      align-items: center;
+      gap: 40px;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .contact {
+      background-color: #007ea7;
+      color: white;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .contact p {
+      margin: 15px 0;
+      font-size: 18px;
+    }
+
+    footer {
+      background-color: #003459;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    .social-btn {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:14px 24px;
+      border-radius:14px;
+      text-decoration:none;
+      color:white;
+      font-weight:bold;
+      transition:all 0.3s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    .instagram-btn {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+    }
+
+    .facebook-btn {
+      background: linear-gradient(135deg, #1877f2, #0d5fd8);
+    }
+
+    .social-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow:0 12px 24px rgba(0,0,0,0.25);
+    }
+
+    .social-btn:active {
+      transform: scale(0.95);
+    }
+
+    .whatsapp-btn {
+      width:100%;
+      border:none;
+      padding:16px;
+      border-radius:14px;
+      background:linear-gradient(135deg, #25d366, #128c7e);
+      color:white;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      transition:all 0.3s ease;
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .whatsapp-btn:hover {
+      transform:translateY(-4px) scale(1.02);
+      box-shadow:0 14px 28px rgba(0,0,0,0.25);
+    }
+
+    .whatsapp-btn:active {
+      transform:scale(0.96);
+    }
+
+    @media(max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero h2 {
+        font-size: 34px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div style="display:flex; align-items:center; gap:18px;">
+
+    <img 
+      src="Imagens/Cópia de Cópia de LOGO ODONTOLOGIA ESPECIALIZADA PNG.png" 
+      alt="Logo AMAV"
+      style="
+        width:110px;
+        height:auto;
+        object-fit:contain;
+      "
+    >
+
+    <h1 style="
+  font-size:20px;
+  line-height:1.2;
+  color:white;
+    ">
+      AMAV Odontologia Especializada
+    </h1>
+
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <h2>Excelência e sofisticação para o seu sorriso</h2>
+      <p>
+        Uma clínica odontológica moderna, acolhedora e especializada em proporcionar tratamentos de alto padrão com conforto e segurança.
+      </p>
+
+      <a href="#contato" class="btn">Agendar Consulta</a>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="section-title">
+      <h2>Especialidades Odontológicas</h2>
+      <p>Conheça os principais tratamentos oferecidos pela clínica.</p>
+    </div>
+
+    <div class="services">
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1588776814546-daab30f310ce?q=80&w=1200&auto=format&fit=crop" alt="Limpeza Dental" style="width:100%; height:180px; object-fit:cover; border-radius:12px; margin-bottom:18px;">
+        <h3>Clínico Geral</h3>
+        <p>
+          Atendimento odontológico completo para prevenção, diagnóstico e tratamento da saúde bucal. 
+        </p>
+      </div>
+
+      <div class="service-card">
+        <img src="Imagens/ortodontia.jpg" alt="Ortodontia" style="width:100%; height:180px; object-fit:cover; border-radius:12px; margin-bottom:18px;">
+        <h3>Ortodontia</h3>
+        <p>
+          Aparelhos para alinhamento dental e melhora da estética do sorriso.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <img src="Imagens/implantes.jpg" alt="Implantes" style="width:100%; height:180px; object-fit:cover; border-radius:12px; margin-bottom:18px;">
+        <h3>Implantes</h3>
+        <p>
+          Soluções modernas e seguras para reposição de dentes perdidos.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <img src="Imagens/clareamento.jpeg" alt="Clareamento" style="width:100%; height:180px; object-fit:cover; border-radius:12px; margin-bottom:18px;">
+        <h3>Clareamento</h3>
+        <p>
+          Tratamentos estéticos para deixar seu sorriso mais branco e brilhante.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <img src="Imagens/Prótese.jpeg" alt="Próteses" style="width:100%; height:180px; object-fit:cover; border-radius:12px; margin-bottom:18px;">
+        <h3>Próteses</h3>
+        <p>
+          Reabilitação oral com próteses modernas e confortáveis, devolvendo estética, funcionalidade e mais confiança para o seu sorriso no dia a dia.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <img src="Imagens/endodontia.jpg" alt="Endodontia" style="width:100%; height:180px; object-fit:cover; border-radius:12px; margin-bottom:18px;">
+        <h3>Endodontia</h3>
+        <p>
+          Tratamento de canal realizado com precisão para eliminar dores, preservar o dente natural e recuperar a saúde bucal com segurança e conforto.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="section-title">
+      <h2>Sobre a AMAV</h2>
+    </div>
+
+    <div class="about">
+      <img src="Imagens/AMAV.jpeg" alt="Clínica odontológica">
+
+      <div>
+        <h3 style="font-size: 30px; color: #007ea7; margin-bottom: 20px;">
+
+        </h3>
+        <p>
+        A AMAV Odontologia Especializada nasceu com o propósito de oferecer um atendimento odontológico humanizado, acessível e especializado na região de São Paulo, unindo cuidado, acolhimento e excelência em cada atendimento.
+        </p>
+
+        <br>
+
+        <p>
+        Fundada pela Dra. Alice e seu marido Kennedy, a clínica surgiu através de um sonho construído com amor, dedicação e propósito. O nome “AMAV” nasceu de uma homenagem muito especial aos seus filhos, representando o amor, a união e a importância da família em sua vida. Mais do que um nome, a AMAV carrega um significado afetivo, simbolizando cuidado, proteção e carinho — valores que também fazem parte do atendimento oferecido aos pacientes.
+        </p>
+
+        <br>
+
+        <p>
+        Com uma equipe comprometida e em constante aperfeiçoamento, a AMAV busca proporcionar tratamentos de qualidade, devolvendo saúde, autoestima e bem-estar aos pacientes.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="doutora-alice" style="background:white;">
+    <div class="section-title">
+      <h2>Conheça a Dra. Alice</h2>
+      <p>Experiência, dedicação e amor pela odontologia.</p>
+    </div>
+
+    <div class="about">
+
+      <div>
+        <img 
+          src="Imagens/Doutora.jpeg" 
+          alt="Dra. Alice Barbosa Silva"
+          style="
+            width:100%;
+            max-width:420px;
+            background:white;
+            border-radius:20px;
+            padding:10px;
+            box-shadow:0 6px 18px rgba(0,0,0,0.12);
+            display:block;
+            margin:auto;
+          "
+        >
+      </div>
+
+      <div>
+        <h3 style="
+          font-size:32px;
+          color:#007ea7;
+          margin-bottom:20px;
+        ">
+          Dra. Alice Barbosa Silva
+        </h3>
+
+        <p style="margin-bottom:18px;">
+          Cirurgiã dentista, clínica geral e especialista em ortodontia, 
+          a Dra. Alice atua com paixão pela odontologia e dedicação em transformar sorrisos.
+        </p>
+
+        <p style="margin-bottom:18px;">
+          Casada, mãe de quatro filhos e guiada por fortes valores familiares e cristãos,
+          acredita em um atendimento humanizado, acolhedor e feito com excelência.
+        </p>
+
+        <p style="margin-bottom:18px;">
+          Sempre buscando evolução profissional, possui o sonho de realizar sua pós-graduação 
+          em bucomaxilo facial para oferecer tratamentos ainda mais modernos e completos aos pacientes.
+        </p>
+
+        <p>
+          Seu propósito é cuidar das pessoas com carinho, atenção e profissionalismo,
+          proporcionando mais saúde, autoestima e confiança através do sorriso.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="section-title">
+      <h2>Nossa Estrutura</h2>
+      <p>Conheça o ambiente especializado e acolhedor da AMAV Odontologia Especializada.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;">
+      <img src="imagens/Imagem cadeira principal.jpeg" style="width:100%; border-radius:18px; box-shadow:0 6px 18px rgba(0,0,0,0.12); object-fit:cover; height:260px;">
+      <img src="Imagens/imagem recpção principal.jpeg" style="width:100%; border-radius:18px; box-shadow:0 6px 18px rgba(0,0,0,0.12); object-fit:cover; height:260px;">
+      <img src="Imagens/imagem porta principal.jpeg" style="width:100%; border-radius:18px; box-shadow:0 6px 18px rgba(0,0,0,0.12); object-fit:cover; height:260px;">
+      <img src="Imagens/doutora e paciente.jpeg" style="width:100%; border-radius:18px; box-shadow:0 6px 18px rgba(0,0,0,0.12); object-fit:cover; height:260px;">
+      <img src="Imagens/recepção secundária.jpeg" style="width:100%; border-radius:18px; box-shadow:0 6px 18px rgba(0,0,0,0.12); object-fit:cover; height:260px;">
+      <img src="Imagens/cadeira secundária.jpeg" style="width:100%; border-radius:18px; box-shadow:0 6px 18px rgba(0,0,0,0.12); object-fit:cover; height:260px;">
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="section-title" style="margin-bottom:30px;">
+  <h2>Nossa Localização</h2>
+</div>
+    <div style="margin-bottom: 40px; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.15);">
+      <iframe 
+        src="https://www.google.com/maps?q=Rua+Manuel+Pinto+Guedes,+320,+São+Paulo&output=embed"
+        width="100%"
+        height="350"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy">
+      </iframe>
+    </div>
+    <div class="contact">
+      <div class="section-title">
+        <h2 style="color: white;">Entre em Contato</h2>
+      </div>
+
+      <p>📍 Rua Manuel Pinto Guedes, 320 - São Paulo/SP</p>
+      <p>📞 (11) 94773-3095</p>
+      <p>✉ amav.odontologia@gmail.com</p>
+      <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap; margin-top:20px;">
+        <a href="https://www.instagram.com/amav.odontologia.especializada/" target="_blank" class="social-btn instagram-btn">
+          <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" style="width:24px; height:24px;">
+          Instagram
+        </a>
+
+      <a href="https://www.facebook.com/AmavOdontologiaEspecializada/" target="_blank" class="social-btn facebook-btn">
+          <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" style="width:24px; height:24px;">
+          Facebook
+        </a>
+      </div>
+
+      <div style="margin-bottom:30px;">
+        
+      </div>
+
+      <div style="max-width:700px; margin:40px auto 0; background:white; padding:35px; border-radius:20px; box-shadow:0 8px 24px rgba(0,0,0,0.15); color:#333;">
+        <h3 style="margin-bottom:25px; color:#007ea7; font-size:28px;">Solicitar Agendamento</h3>
+
+        <form id="whatsapp-form">
+          <input type="text" id="nome" placeholder="Nome completo" required style="width:100%; padding:15px; margin-bottom:18px; border:none; border-radius:12px; background:#f3f7fa; font-size:16px;">
+
+          <input type="tel" id="telefone" placeholder="Telefone" required style="width:100%; padding:15px; margin-bottom:18px; border:none; border-radius:12px; background:#f3f7fa; font-size:16px;">
+
+          <input type="email" id="email" placeholder="E-mail" required style="width:100%; padding:15px; margin-bottom:18px; border:none; border-radius:12px; background:#f3f7fa; font-size:16px;">
+
+          <input type="text" id="procedimento" placeholder="Procedimento desejado" style="width:100%; padding:15px; margin-bottom:18px; border:none; border-radius:12px; background:#f3f7fa; font-size:16px;">
+
+          <textarea id="mensagem" placeholder="Escreva uma mensagem ou detalhe importante..." rows="5" style="width:100%; padding:15px; margin-bottom:20px; border:none; border-radius:12px; background:#f3f7fa; font-size:16px; resize:none;"></textarea>
+
+          <button type="button" onclick="enviarWhatsApp()" class="whatsapp-btn">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" style="width:24px; height:24px;">
+            Mandar no WhatsApp
+          </button>
+        </form>
+      </div>
+
+      <script>
+        function enviarWhatsApp() {
+          const nome = document.getElementById('nome').value;
+          const telefone = document.getElementById('telefone').value;
+          const email = document.getElementById('email').value;
+          const procedimento = document.getElementById('procedimento').value;
+          const mensagem = document.getElementById('mensagem').value;
+
+          const texto = `Olá! Meu nome é ${nome}%0A📞 Telefone: ${telefone}%0A📧 E-mail: ${email}%0A🦷 Procedimento: ${procedimento}%0A📝 Mensagem: ${mensagem}`;
+
+          const url = `https://wa.me/5511947733095?text=${texto}`;
+
+          window.open(url, '_blank');
+        }
+      </script>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2022 AMAV Odontologia Especializada - Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
